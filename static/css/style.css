@@ -1,0 +1,717 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: #ffffff;
+}
+
+.navbar {
+    height: 80px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #263247;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #38bdf8;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #cbd5e1;
+}
+
+.login-btn {
+    border: 1px solid #38bdf8;
+    padding: 10px 22px;
+    border-radius: 8px;
+}
+
+.hero {
+    min-height: 650px;
+    padding: 80px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-content {
+    max-width: 580px;
+}
+
+.tag {
+    color: #38bdf8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    color: #38bdf8;
+}
+
+.hero p {
+    color: #94a3b8;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 14px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.primary-btn {
+    background: #0284c7;
+    color: white;
+}
+
+.secondary-btn {
+    border: 1px solid #475569;
+    color: white;
+}
+
+.hero-card {
+    width: 380px;
+    padding: 25px;
+    background: #172338;
+    border: 1px solid #334155;
+    border-radius: 16px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.online {
+    color: #4ade80;
+}
+
+.stat {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.stat small {
+    color: #94a3b8;
+}
+
+.stat h2 {
+    margin-top: 8px;
+    font-size: 30px;
+}
+
+.ticket {
+    padding: 15px 0;
+    border-top: 1px solid #334155;
+    font-size: 13px;
+}
+
+.dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.red { background: #ef4444; }
+.yellow { background: #eab308; }
+.green { background: #22c55e; }
+
+.priority {
+    float: right;
+    color: #94a3b8;
+}
+
+.ai-box {
+    margin-top: 20px;
+    padding: 16px;
+    background: #123451;
+    border-radius: 10px;
+    color: #38bdf8;
+}
+
+.ai-box p {
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.features {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.features h2 {
+    margin: 20px 0 40px;
+    font-size: 32px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    padding: 30px;
+    text-align: left;
+    background: #172338;
+    border: 1px solid #334155;
+    border-radius: 12px;
+}
+
+.feature-card p {
+    margin-top: 15px;
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #94a3b8;
+}
+
+@media (max-width: 800px) {
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-card {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+}
+
+/* Authentication pages */
+
+.auth-container {
+    max-width: 420px;
+    margin: 70px auto;
+    padding: 35px;
+    background: #172338;
+    border: 1px solid #334155;
+    border-radius: 15px;
+}
+
+.auth-container h1 {
+    margin-bottom: 12px;
+}
+
+.auth-container p {
+    color: #cbd5e1;
+    margin: 15px 0;
+}
+
+.auth-container label {
+    display: block;
+    margin: 18px 0 8px;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #475569;
+    background: #0b1120;
+    color: white;
+    border-radius: 7px;
+}
+
+.auth-container button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    background: #0284c7;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-container a {
+    color: #38bdf8;
+}
+
+.message {
+    padding: 10px;
+    background: #263b55;
+    border-radius: 6px;
+}
+
+/* CUSTOMER DASHBOARD */
+
+.dashboard-container {
+    padding: 60px 9%;
+    min-height: 80vh;
+}
+
+.dashboard-heading {
+    margin-bottom: 40px;
+}
+
+.dashboard-heading h1 {
+    font-size: 36px;
+    margin: 18px 0;
+}
+
+.dashboard-heading p {
+    color: #94a3b8;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: #172338;
+    border: 1px solid #334155;
+    padding: 25px;
+    border-radius: 14px;
+}
+
+.stat-card h3 {
+    color: #94a3b8;
+    font-size: 15px;
+}
+
+.stat-card h2 {
+    font-size: 36px;
+    margin: 15px 0;
+    color: #38bdf8;
+}
+
+.stat-card p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.dashboard-section,
+.profile-card {
+    background: #172338;
+    border: 1px solid #334155;
+    padding: 30px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+
+.dashboard-section p,
+.profile-card p {
+    color: #94a3b8;
+    margin: 15px 0;
+}
+
+.dashboard-section .primary-btn {
+    display: inline-block;
+    margin-top: 15px;
+}
+
+@media (max-width: 700px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-container {
+        padding: 35px 5%;
+    }
+}
+
+/* TICKET CREATION PAGE */
+
+.ticket-form-container {
+    max-width: 750px;
+    margin: 60px auto;
+    padding: 35px;
+    background: #172338;
+    border: 1px solid #334155;
+    border-radius: 15px;
+}
+
+.ticket-form-container h1 {
+    margin: 18px 0;
+    font-size: 32px;
+}
+
+.ticket-form-container > p {
+    color: #94a3b8;
+    margin-bottom: 25px;
+}
+
+.ticket-form-container label {
+    display: block;
+    margin: 20px 0 8px;
+}
+
+.ticket-form-container input,
+.ticket-form-container select,
+.ticket-form-container textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #475569;
+    background: #0b1120;
+    color: white;
+    border-radius: 7px;
+    font-family: Arial, sans-serif;
+}
+
+.ticket-form-container textarea {
+    resize: vertical;
+}
+
+.ticket-form-container button {
+    width: 100%;
+    padding: 15px;
+    margin: 25px 0;
+    border: none;
+    border-radius: 8px;
+    background: #0284c7;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.ticket-item {
+    padding: 20px;
+    margin: 20px 0;
+    background: #0b1120;
+    border: 1px solid #334155;
+    border-radius: 10px;
+}
+
+.ticket-item p {
+    color: #cbd5e1;
+    margin: 10px 0;
+}
+
+.ticket-item small {
+    color: #94a3b8;
+}
+
+@media (max-width: 700px) {
+    .ticket-form-container {
+        margin: 25px 5%;
+        padding: 22px;
+    }
+}
+
+/* TICKET DETAILS PAGE */
+
+.ticket-details-container {
+    max-width: 950px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.ticket-details-container > a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.ticket-details-card {
+    margin-top: 25px;
+    padding: 35px;
+    background: #172338;
+    border: 1px solid #334155;
+    border-radius: 15px;
+}
+
+.ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.ticket-header h1 {
+    color: #38bdf8;
+    margin: 15px 0;
+}
+
+.ticket-header h2 {
+    font-size: 22px;
+}
+
+.status-badge {
+    padding: 9px 17px;
+    border-radius: 20px;
+    background: #334155;
+    color: white;
+}
+
+.status-badge.open {
+    background: #854d0e;
+}
+
+.status-badge.in-progress {
+    background: #075985;
+}
+
+.status-badge.resolved {
+    background: #166534;
+}
+
+.ticket-details-card hr {
+    border: 0;
+    border-top: 1px solid #334155;
+    margin: 28px 0;
+}
+
+.ticket-information {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.ticket-information div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ticket-information span {
+    color: #94a3b8;
+}
+
+.ticket-information strong {
+    color: white;
+}
+
+.ticket-description {
+    color: #cbd5e1;
+    line-height: 1.8;
+    margin-top: 15px;
+    white-space: pre-wrap;
+}
+
+.progress-list {
+    margin-top: 25px;
+}
+
+.progress-step {
+    display: flex;
+    gap: 18px;
+    position: relative;
+    padding-bottom: 30px;
+    opacity: 0.45;
+}
+
+.progress-step.completed,
+.progress-step.current {
+    opacity: 1;
+}
+
+.progress-dot {
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    background: #64748b;
+    border-radius: 50%;
+    margin-top: 3px;
+}
+
+.progress-step.completed .progress-dot {
+    background: #22c55e;
+}
+
+.progress-step.current .progress-dot {
+    background: #38bdf8;
+}
+
+.progress-step p {
+    color: #94a3b8;
+    margin-top: 7px;
+}
+
+@media (max-width: 650px) {
+    .ticket-information {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket-details-card {
+        padding: 22px;
+    }
+}
+
+/* ADMIN DASHBOARD */
+
+.admin-container {
+    padding: 55px 7%;
+    min-height: 80vh;
+}
+
+.admin-section {
+    background: #172338;
+    border: 1px solid #334155;
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 35px;
+}
+
+.admin-section h2 {
+    margin-bottom: 25px;
+}
+
+.admin-container .dashboard-stats {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.filter-form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.filter-form input,
+.filter-form select,
+.update-form select {
+    padding: 12px;
+    background: #0b1120;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 7px;
+}
+
+.filter-form input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.filter-form button,
+.update-form button {
+    padding: 12px 20px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.filter-form a {
+    color: #38bdf8;
+    align-self: center;
+}
+
+.admin-ticket {
+    background: #0b1120;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 20px 0;
+}
+
+.admin-ticket-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.admin-ticket-heading h3 {
+    margin-top: 12px;
+}
+
+.admin-ticket-info {
+    margin: 22px 0;
+}
+
+.admin-ticket-info p {
+    color: #cbd5e1;
+    margin: 12px 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.update-form {
+    display: flex;
+    align-items: end;
+    gap: 15px;
+    flex-wrap: wrap;
+    border-top: 1px solid #334155;
+    padding-top: 20px;
+}
+
+.update-form div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.update-form label {
+    color: #94a3b8;
+}
+
+@media (max-width: 800px) {
+    .admin-container .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .admin-container .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-container {
+        padding: 30px 5%;
+    }
+}

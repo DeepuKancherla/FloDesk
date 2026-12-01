@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>FloDesk | Smart Customer Support</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <a href="/" class="logo"> FloDesk<span>.</span> </a>
+
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="/login" class="login-btn">Login</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-content">
+        <span class="tag"> AI-POWERED CUSTOMER SUPPORT </span>
+
+        <h1>
+          Support your customers.
+          <span>Smarter and faster.</span>
+        </h1>
+
+        <p>
+          Manage customer conversations, organize support tickets and generate
+          intelligent responses with FloDesk's AI-powered support platform.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="/register" class="primary-btn"> Get Started → </a>
+
+          <a href="#features" class="secondary-btn"> Explore Features </a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="card-header">
+          <span>Support Overview</span>
+          <span class="online">● Live</span>
+        </div>
+
+        <div class="stat">
+          <div>
+            <small>Total Tickets</small>
+            <h2>248</h2>
+          </div>
+          <div>
+            <small>Resolved</small>
+            <h2>186</h2>
+          </div>
+        </div>
+
+        <div class="ticket">
+          <span class="dot red"></span>
+          Payment issue
+          <span class="priority">High</span>
+        </div>
+
+        <div class="ticket">
+          <span class="dot yellow"></span>
+          Account assistance
+          <span class="priority">Medium</span>
+        </div>
+
+        <div class="ticket">
+          <span class="dot green"></span>
+          Product enquiry
+          <span class="priority">Low</span>
+        </div>
+
+        <div class="ai-box">
+          ✨ AI Assistant
+          <p>Intelligent support starts here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <span class="tag">WHAT WE OFFER</span>
+
+      <h2>Everything your support team needs.</h2>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>🎫 Ticket Management</h3>
+          <p>Organize, track and manage customer requests.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>🤖 AI Assistant</h3>
+          <p>Generate intelligent responses to customer queries.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>📊 Analytics</h3>
+          <p>Monitor support activity and performance.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer id="about">
+      <p>© 2026 FloDesk. Intelligent customer support.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Create Support Ticket | FloDesk</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <a href="/" class="logo">FloDesk<span>.</span></a>
+
+      <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('logout') }}" class="login-btn">Logout</a>
+      </div>
+    </nav>
+
+    <main class="ticket-form-container">
+      <span class="tag">CUSTOMER SUPPORT</span>
+
+      <h1>Create a Support Ticket</h1>
+
+      <p>Tell us about your problem. Our support team will help you.</p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %} {% for
+      category, message in messages %}
+      <p class="message">{{ message }}</p>
+      {% endfor %} {% endwith %}
+
+      <form method="POST">
+        <label>Ticket Title *</label>
+
+        <input
+          type="text"
+          name="title"
+          placeholder="Example: Payment deducted but order not confirmed"
+          maxlength="150"
+          required
+        />
+
+        <label>Category *</label>
+
+        <select name="category" required>
+          <option value="">Select a category</option>
+          <option value="Payment">Payment Issue</option>
+          <option value="Account">Account Assistance</option>
+          <option value="Technical">Technical Problem</option>
+          <option value="Delivery">Delivery Issue</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label>Priority *</label>
+
+        <select name="priority" required>
+          <option value="Low">Low</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="High">High</option>
+        </select>
+
+        <label>Describe your problem *</label>
+
+        <textarea
+          name="description"
+          rows="6"
+          maxlength="5000"
+          placeholder="Explain your issue in detail..."
+          required
+        ></textarea>
+
+        <button type="submit">Submit Support Ticket</button>
+      </form>
+
+      <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+    </main>
+  </body>
+</html>

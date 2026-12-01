@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Admin Dashboard | FloDesk</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <a href="/" class="logo"> FloDesk<span>.</span> </a>
+
+      <div class="nav-links">
+        <span>Administrator</span>
+        <a href="{{ url_for('logout') }}" class="login-btn"> Logout </a>
+      </div>
+    </nav>
+
+    <main class="admin-container">
+      <div class="dashboard-heading">
+        <span class="tag">ADMINISTRATION</span>
+
+        <h1>Support Management</h1>
+
+        <p>Monitor and manage all customer support tickets.</p>
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %} {% for
+      category, message in messages %}
+      <p class="message">{{ message }}</p>
+      {% endfor %} {% endwith %}
+
+      <!-- ANALYTICS -->
+
+      <div class="dashboard-stats">
+        <div class="stat-card">
+          <h3>Total Tickets</h3>
+          <h2>{{ total_tickets }}</h2>
+          <p>All customer complaints</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Open Tickets</h3>
+          <h2>{{ open_tickets }}</h2>
+          <p>Awaiting support</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>In Progress</h3>
+          <h2>{{ in_progress_tickets }}</h2>
+          <p>Currently being handled</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Resolved</h3>
+          <h2>{{ resolved_tickets }}</h2>
+          <p>Successfully completed</p>
+        </div>
+      </div>
+
+      <!-- SEARCH AND FILTER -->
+
+      <section class="admin-section">
+        <h2>Manage Customer Tickets</h2>
+
+        <form
+          method="GET"
+          action="{{ url_for('admin_dashboard') }}"
+          class="filter-form"
+        >
+          <input
+            type="text"
+            name="search"
+            placeholder="Search tickets or customers..."
+            value="{{ search }}"
+          />
+
+          <select name="status">
+            <option value="">All Statuses</option>
+<option value="">All Statuses</option>
+
+<option value="Open" {% if status_filter == "Open" %}selected{% endif %}>
+    Open
+</option>
+
+<option value="In Progress" {% if status_filter == "In Progress" %}selected{% endif %}>
+    In Progress
+</option>
+
+<option value="Resolved" {% if status_filter == "Resolved" %}selected{% endif %}>
+    Resolved
+</option>
+            >
+              Resolved
+            </option>
+          </select>
+
+          <button type="submit">Search</button>
+
+          <a href="{{ url_for('admin_dashboard') }}">Clear</a>
+        </form>
+
+        <!-- TICKET LIST -->
+
+        {% if tickets %} {% for ticket in tickets %}
+
+        <div class="admin-ticket">
+          <div class="admin-ticket-heading">
+            <div>
+              <span class="tag"> {{ ticket.ticket_number }} </span>
+
+              <h3>{{ ticket.title }}</h3>
+            </div>
+
+            <span
+              class="status-badge {{ ticket.status|lower|replace(' ', '-') }}"
+            >
+              {{ ticket.status }}
+            </span>
+          </div>
+
+          <div class="admin-ticket-info">
+            <p>
+              <strong>Customer:</strong>
+              {{ ticket.user.name }}
+            </p>
+
+            <p>
+              <strong>Email:</strong>
+              {{ ticket.user.email }}
+            </p>
+
+            <p>
+              <strong>Category:</strong>
+              {{ ticket.category }}
+            </p>
+
+            <p>
+              <strong>Priority:</strong>
+              {{ ticket.priority }}
+            </p>
+
+            <p>
+              <strong>Created:</strong>
+              {{ ticket.created_at.strftime('%d-%m-%Y %H:%M') }}
+            </p>
+
+            <p>
+              <strong>Description:</strong>
+              {{ ticket.description }}
+            </p>
+            <form
+    method="POST"
+    action="{{ url_for('summarize_ticket_route', ticket_id=ticket.id) }}"
+>
+    <button type="submit">
+        ✨ Generate AI Summary
+    </button>
+</form>
+            <form
+    method="POST"
+    action="{{ url_for('categorize_ticket_route', ticket_id=ticket.id) }}"
+>
+    <button type="submit">
+        ✨ Recommend Category
+    </button>
+</form>
+            <form
+    method="POST"
+    action="{{ url_for('prioritize_ticket_route', ticket_id=ticket.id) }}"
+>
+    <button type="submit">
+        ✨ Recommend Priority
+    </button>
+</form>
+            <form
+    method="POST"
+    action="{{ url_for('draft_response_route', ticket_id=ticket.id) }}"
+>
+    <button type="submit">
+        ✨ Draft AI Response
+    </button>
+</form>
+          </div>
+
+          <!-- UPDATE FORM -->
+
+          <form
+            method="POST"
+            action="{{ url_for('update_ticket', ticket_id=ticket.id) }}"
+            class="update-form"
+          >
+            <div>
+              <label>Update Status</label>
+
+             <select name="status" required>
+    <option value="Open" {% if ticket.status == "Open" %}selected{% endif %}>
+        Open
+    </option>
+
+    <option value="In Progress" {% if ticket.status == "In Progress" %}selected{% endif %}>
+        In Progress
+    </option>
+
+    <option value="Resolved" {% if ticket.status == "Resolved" %}selected{% endif %}>
+        Resolved
+    </option>
+</select>
+            </div>
+
+            <div>
+              <label>Update Priority</label>
+
+              <select name="priority" required>
+    <option value="Low" {% if ticket.priority == "Low" %}selected{% endif %}>
+        Low
+    </option>
+
+    <option value="Medium" {% if ticket.priority == "Medium" %}selected{% endif %}>
+        Medium
+    </option>
+
+    <option value="High" {% if ticket.priority == "High" %}selected{% endif %}>
+        High
+    </option>
+</select>
+            </div>
+
+            <button type="submit">Save Changes</button>
+          </form>
+        </div>
+
+        {% endfor %} {% else %}
+
+        <p>No support tickets found.</p>
+
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Response Draft | FloDesk</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="/" class="logo">FloDesk<span>.</span></a>
+      <div class="nav-links">
+        <a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </div>
+    </nav>
+
+    <main class="ticket-details-container">
+      <div class="ticket-details-card">
+        <span class="tag">FLODESK AI</span>
+        <h1>AI Support Response Draft</h1>
+
+        <h2>{{ ticket.ticket_number }} — {{ ticket.title }}</h2>
+
+        <hr />
+
+        <h3>Customer Complaint</h3>
+        <p class="ticket-description">{{ ticket.description }}</p>
+
+        <hr />
+
+        <h3>Suggested Customer Response</h3>
+
+        {% if draft %}
+        <textarea rows="12" style="width: 100%" readonly>{{ draft }}</textarea>
+        <p>Review and edit this draft before sending it to the customer.</p>
+        {% elif error %}
+        <p>{{ error }}</p>
+        {% endif %}
+
+        <a href="{{ url_for('admin_dashboard') }}">
+          ← Back to Admin Dashboard
+        </a>
+      </div>
+    </main>
+  </body>
+</html>

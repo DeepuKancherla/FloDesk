@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Ticket Details | FloDesk</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <a href="/" class="logo"> FloDesk<span>.</span> </a>
+
+      <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+
+        <a href="{{ url_for('logout') }}" class="login-btn"> Logout </a>
+      </div>
+    </nav>
+
+    <main class="ticket-details-container">
+      <a href="{{ url_for('dashboard') }}"> ← Back to Dashboard </a>
+
+      <div class="ticket-details-card">
+        <div class="ticket-header">
+          <div>
+            <span class="tag">SUPPORT TICKET</span>
+
+            <h1>{{ ticket.ticket_number }}</h1>
+
+            <h2>{{ ticket.title }}</h2>
+          </div>
+
+          <span
+            class="status-badge {{ ticket.status|lower|replace(' ', '-') }}"
+          >
+            {{ ticket.status }}
+          </span>
+        </div>
+
+        <hr />
+
+        <div class="ticket-information">
+          <div>
+            <span>Category</span>
+            <strong>{{ ticket.category }}</strong>
+          </div>
+
+          <div>
+            <span>Priority</span>
+            <strong>{{ ticket.priority }}</strong>
+          </div>
+
+          <div>
+            <span>Created Date</span>
+            <strong>
+              {{ ticket.created_at.strftime('%d %b %Y, %I:%M %p') }}
+            </strong>
+          </div>
+        </div>
+
+        <hr />
+
+        <h3>Complaint Description</h3>
+
+        <p class="ticket-description">{{ ticket.description }}</p>
+
+        <hr />
+
+        <h3>Ticket Progress</h3>
+
+        <div class="progress-list">
+          <div class="progress-step completed">
+            <span class="progress-dot"></span>
+            <div>
+              <strong>Ticket Submitted</strong>
+              <p>Your complaint has been recorded.</p>
+            </div>
+          </div>
+
+          <div
+            class="progress-step {% if ticket.status in ['In Progress', 'Resolved'] %} completed {% elif ticket.status == 'Open' %} current {% endif %}"
+          >
+            <span class="progress-dot"></span>
+
+            <div>
+              <strong>Support Processing</strong>
+              <p>Your complaint is being handled by the support team.</p>
+            </div>
+          </div>
+
+          <div
+            class="progress-step {% if ticket.status == 'Resolved' %} completed {% endif %}"
+          >
+            <span class="progress-dot"></span>
+
+            <div>
+              <strong>Issue Resolved</strong>
+              <p>Your complaint has been resolved.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

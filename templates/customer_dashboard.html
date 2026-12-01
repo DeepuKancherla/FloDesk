@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Customer Dashboard | FloDesk</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <a href="/" class="logo">FloDesk<span>.</span></a>
+
+      <div class="nav-links">
+        <span>Welcome, {{ user.name }}</span>
+        <a href="{{ url_for('logout') }}" class="login-btn"> Logout </a>
+      </div>
+    </nav>
+
+    <main class="dashboard-container">
+      <div class="dashboard-heading">
+        <span class="tag">CUSTOMER PORTAL</span>
+        <h1>Hello, {{ user.name }} 👋</h1>
+        <p>Welcome to your FloDesk support dashboard.</p>
+      </div>
+
+      <div class="dashboard-stats">
+        <div class="stat-card">
+          <h3>My Tickets</h3>
+          <h2>{{ total_tickets }}</h2>
+          <p>Total submitted tickets</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Open Tickets</h3>
+          <h2>{{ open_tickets }}</h2>
+          <p>Waiting for support</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Resolved Tickets</h3>
+          <h2>{{ resolved_tickets }}</h2>
+          <p>Successfully completed</p>
+        </div>
+      </div>
+
+      <div class="dashboard-section">
+        <h2>My Support Tickets</h2>
+
+        {% if tickets %} {% for ticket in tickets %}
+
+        <div class="ticket-item">
+          <h3>{{ ticket.title }}</h3>
+
+          <p>Ticket ID: {{ ticket.ticket_number }}</p>
+
+          <p>Category: {{ ticket.category }}</p>
+
+          <p>Priority: {{ ticket.priority }}</p>
+
+          <p>Status: {{ ticket.status }}</p>
+
+          <p>{{ ticket.description }}</p>
+
+          <small>
+            Created: {{ ticket.created_at.strftime('%d-%m-%Y %H:%M') }}
+          </small>
+          <a
+            href="{{ url_for('ticket_details', ticket_id=ticket.id) }}"
+            class="primary-btn"
+          >
+            View Ticket Details →
+          </a>
+        </div>
+
+        {% endfor %} {% else %}
+
+        <p>You haven't submitted any support tickets yet.</p>
+
+        {% endif %}
+
+        <a href="{{ url_for('create_ticket') }}" class="primary-btn">
+          + Create New Ticket
+        </a>
+      </div>
+    </main>
+  </body>
+</html>
