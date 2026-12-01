@@ -515,8 +515,38 @@ def logout():
 
 
 # Create database tables
+# Create database tables and bootstrap admin
 with app.app_context():
     db.create_all()
+
+    admin_name = os.getenv("ADMIN_NAME", "").strip()
+    admin_email = os.getenv("ADMIN_EMAIL", "").strip().lower()
+    admin_password = os.getenv("ADMIN_PASSWORD", "")
+
+    if admin_name and admin_email and admin_password:
+
+        if len(admin_password) < 12:
+            raise RuntimeError("Admin password must be at least 12 characters.")
+
+        existing_admin = User.query.filter_by(email=admin_email).first()
+
+        if existing_admin is None:
+            admin = User(
+                name=admin_name,
+                email=admin_email,
+                role="admin"
+            )
+            admin.set_password(admin_password)
+
+            db.session.add(admin)
+            db.session.commit()
+
+            app.logger.info("Initial admin account created.")
+
+        elif existing_admin.role != "admin":
+            raise RuntimeError(
+                "Admin email already belongs to a customer account."
+            )
 
 
 if __name__ == "__main__":
